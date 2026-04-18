@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeFlow - Premium Multiplayer Typing Practice</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="glass-container">
+        <header>
+            <h1 class="logo">Type<span>Flow</span></h1>
+            <nav>
+                <div class="daily-task">
+                    <span class="task-title" id="dailyGoalText">Daily Task: Reach 80 WPM</span>
+                    <div class="progress-bar"><div class="progress" id="dailyProgress"></div></div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="appContent">
+            <!-- Setup Screen -->
+            <div id="setupScreen" class="screen active">
+                <h2>Master your keystrokes.</h2>
+                <p>Enhance your typing speed with daily tasks, performance tracking, and live multiplayer racing.</p>
+                <div class="input-group">
+                    <input type="text" id="usernameInput" placeholder="Enter your alias..." autocomplete="off">
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btnSolo">Practice Solo</button>
+                    <button class="btn btn-secondary" id="btnMultiplayer">Join Arena</button>
+                </div>
+                <!-- Status area for socket connection messages -->
+                <p id="connectionStatus" style="font-size: 0.9em; margin-top: 10px; color: var(--secondary);"></p>
+            </div>
+
+            <!-- Typing Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="stats-board">
+                    <div class="stat-card">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="wpmValue">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accValue">100%</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timeValue">60s</span>
+                    </div>
+                </div>
+                
+                <!-- Multiplayer Progress Tracks -->
+                <div id="multiplayerTracks" class="multiplayer-tracks hidden">
+                    <h3>Multiplayer Arena</h3>
+                    <div id="tracksContainer"></div>
+                </div>
+
+                <div class="typing-area" id="typingAreaContainer">
+                    <div class="text-display" id="textDisplay">
+                        <!-- Words generated here -->
+                    </div>
+                    <input type="text" id="typingInput" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                </div>
+                <div class="reset-wrapper">
+                    <button class="btn btn-icon" id="btnRestart" title="Restart (Click or Tab+Enter)">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 1 0 2.81-6.49L3 8"></path></svg>
+                    </button>
+                    <button class="btn btn-secondary" id="btnLeaveArena" style="display:none; padding: 8px 16px; font-size: 0.9rem;">Leave Arena</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultScreen" class="screen">
+                <h2>Performance Report</h2>
+                <div class="results-stats">
+                    <div class="result-item">
+                        <span>Net Speed</span>
+                        <h3 id="finalWpm">0 WPM</h3>
+                    </div>
+                    <div class="result-item">
+                        <span>Precision</span>
+                        <h3 id="finalAcc">0%</h3>
+                    </div>
+                </div>
+                
+                <div id="arenaResult" class="hidden" style="margin-bottom: 20px; color: var(--secondary);"></div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+                    <button class="btn btn-secondary" id="btnBackHome">Home</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Socket.IO library to be served by Node -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
